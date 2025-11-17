@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>birthday my luv</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        /* Login Page Styles */
+        #login-page {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .login-title {
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #ffd6d6;
+        }
+
+        .login-subtitle {
+            color: #ff9e9e;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffc3c3;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .login-btn {
+            background: linear-gradient(to right, #ff6b6b, #ff9e9e);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Message Page Styles */
+        #message-page {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-title {
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #ffd6d6;
+        }
+
+        .message-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            text-align: left;
+            margin-bottom: 30px;
+            background-color: #fff9f9;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            animation: float 5s infinite ease-in-out;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ff6b6b;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background-color: #ffd6d6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+        }
+
+        .kiss-btn {
+            background: linear-gradient(to right, #ff6b6b, #ff9e9e);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+        }
+
+        .kiss-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Reply Section Styles */
+        .reply-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff0f0;
+            border-radius: 15px;
+            border: 2px dashed #ff9e9e;
+        }
+
+        .reply-title {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid #ffc3c3;
+            border-radius: 10px;
+            font-size: 1rem;
+            resize: none;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .reply-btn {
+            background: linear-gradient(to right, #6b8cff, #9eb0ff);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 15px;
+        }
+
+        .reply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(107, 140, 255, 0.4);
+        }
+
+        .reply-message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f5ff;
+            border-radius: 10px;
+            border-left: 5px solid #6b8cff;
+            display: none;
+        }
+
+        /* WhatsApp Info Section */
+        .whatsapp-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            border-left: 5px solid #25D366;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            #login-page, #message-page {
+                padding: 20px;
+            }
+            
+            .login-title, .message-title {
+                font-size: 2rem;
+            }
+            
+            .photo-frame {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div id="login-page">
+            <h1 class="login-title">💖 happy birthday 💖</h1>
+            <p class="login-subtitle">sayangkuuuu</p>
+            
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="username">biasanya aku manggil kamu apaa:</label>
+                    <input type="text" id="username" placeholder="Masukkan nama panggilan kamu dari aku..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Kata Sandi Khusus:</label>
+                    <input type="password" id="password" placeholder="Masukkan kata sandi rahasia..." required>
+                </div>
+                
+                <button type="submit" class="login-btn">Buka Pesan 💌</button>
+                <div class="error-message" id="error-message">Nama panggilan atau kata sandi salah!</div>
+            </form>
+        </div>
+        
+        <!-- Message Page -->
+        <div id="message-page">
+            <div class="hearts-container" id="hearts-container"></div>
+            
+            <div class="photo-frame">
+                💕
+            </div>
+            
+            <h1 class="message-title"> selamat membaca <span id="recipient-name"></span> 💝</h1>
+            
+            <div class="message-content">
+                <p>Breaking news: Aku masih sayang banget sama kamu! 📺</p>
+                <p>haloo sayang, udah 21 nihhh..ga kerasa ya udah lama juga kita kenal, kamu inget ngga pertama kali kita kenal itu waktu kamu masih sekolahh, lebih tepatnya lagi pkl di bandung.. waktu itu kamu ngerjain akuuu terus kita lanjut chat di WhatsApp, kita teleponan, aku masih inget kamu ngumpet² di tempat pkl buat call an sama akuu..hihi lucu banget kalo di inget².</p>
+                <p></p>
+                <p>teruss kamu inget gaa kita asingnya karena aku blokir kamuu, waktu itu hari Jum'at dan aku nanya "kamu ga shalat Jum'at?" terus kamu kaget karena aku tanya itu, ehh akunya ovt gitu lah, akhirnya aku blokir semua hal tentang kamuu, setahun kemudiann tepatnya tanggal 30 Desember 2022 kamu chat akuu, kata pertama yang kamu kirim ke aku itu "haloo" sampe akhirnya aku tau kalo itu kamuu, malem itu kamu minta call sama aku, kamu pasti waktu itu kangen yaaaa sama akuu? atauu kamu lagi gabut aja makanya ngajak call?</p>
+                <p></p>
+                <p>gapapa deh apapun itu makasih udah ngechat aku lagi sayangg, karena kamu ngechat aku sekarang aku jadi tau ada cowo yang sayang aku selain papa, yang mau dengerin cerita² akuu, yang bikin aku nyaman walaupun kita jauh, yang bikin aku percaya kalo aku layak dicintai, disayangi...</p>
+                <p></p>
+                <p>sekarang aku ngerasa sayang banget sama kamu, walaupun jalan kita ga mulus, ga mulus banget malah.. gimanapun kedepannya yang penting hari ini dan sejauh ini kita masih sama-samaa</p>
+                <p></p>
+                <p>disini aku mau cerita random aja ke kamuu, akan ada banyak kata maaf, makasih dan ungkapan rasa sayang aku ke kamu..</p>
+                <p></p>
+                <p>aku pernah denger kalo dalam sebuah hubungan cewe tu gaboleh dominan karena takutnya cowo jadi seenaknya sama cewenya, contohnya kalo cewe bucin banget pasti cowo jadi seenaknya buat selingkuh karena tau cewenya bakal tetep nerima dia, tapi aku gapercaya hal kayak gitu, menurut aku mau cewe ataupun cowo yang dominan itu ga berarti salah satunya bakal selingkuh atau seenaknya, semuanya tergantung komunikasii, kuncinya adalah "komunikasi" (anjayy yelsi bisa ngomong gini yaa, sok iye) terus ada yang bilang "cowo gabisa ldr, kalo misalnya cowo bisa ldr pasti ada cewe lain yang nemenin dia disaat jauh sama pasangannya" kalo iyey yang dulu pasti mikir "duhh gimana ya, duhh bener ga ya, duhh jadi takut" semuanya di aduh-aduh in..tapi kalo sekarang mikirnya "karena cowonya bukan panduu"</p>
+                <p></p>
+                <p>sejujurnya dari mata kecil aku ini aku ngeliat kamu bukan sosok yang sempurna sayang, kalo buat hubungan kamu masih banyak kurangnya, sama kayak aku juga..aku juga banyak banget kurangnya, tapi cocoknya disemua kekurangan kita, kita juga saling melengkapii..misal nih yaa</p>
+                <P></P>
+                <p>1. kamu ga peka = aku melatih diri buat bilang yang aku rasain (walaupun kadang tetep pengen kamunya peka)</p>
+                <p>2. kamu sibuk = aku melatih diri buat ngerti kalo kamu sibuknya emang karena kerja (walaupun kadang aku pengen kalo kamu libur kita call nya 4-5 jam haha)</p>
+                <p>3. kalo bahas sesuatu kamu ngomongnya to the point = aku jadi terbiasa dan ngga gampang tersinggung kalo itu fakta (walaupun kadang aku ngerasa nya kamu marahin aku😭, tapi aku tau niat kamu baik sayang, kamu bilang kalo dunia ini lebih keras daripada itu, jadi kita gaboleh lemah)</p>
+                <p>4. kalo lagi serius gaboleh becanda = ini penting bgt buat aku, jadi aku tau kalo walaupun sama pasangan atau sama orang terdekat tetep harus ada pembatas antara lagi ngomong serius atau becanda, soalnya takutnya kalo nanti aku ngomong serius terus dibecandain sama adek aku, aku bisa ngajarin gitu loh kalo lagi ada masalah atau sesuatu tu selesaiin dulu baru abis itu boleh becanda lagi (soalnya kalo aku lagi marahan sama adek aku nih, itu gatau kapan mulai dan selesai marahannya, tiba² marahan, tiba² baikan gituu) (kamu ngerti ga sih maksud akuu)</p>
+                <p>5. masih banyak sih sebenarnya tapi ini dulu aja ya, cape ngetiknya sayang, aku juga lupa jadinya karena kebanyakan</p>
+                <p></p>
+                <p>selama kita kenal aku banyak dapet pelajaran dari kamu sayang, pelajaran yang masih aku inget bahkan yang udah aku lupa hehe, tapi sejauh ini laki² lain yang akan menerima cinta dan kasih sayang aku sebesar itu cuma kamu sih, kamu inget ga aku pernah cuekin kamu terus kamunya nanya² "kamu marah sama aku to?" atau aku chat ga pake sayang, atau aku ga jawab "love you" kamu.. mungkin kamu mikirnya "kok iyey beda ya, biasanya ga gini" tapi itu tu kayak sifat aku tapi pov orang lain..tapi lucu sih pas aku cuekin ternyata kamu khawatir aku marah "kamu kenapa to,kamu marah to sama aku, kamu datang bulan?" atau aku ga bilang love you, kamu langsung bilang "mana love you nyaa" atau aku chat ga pake sayang "mana sayang nyaa" atau "sayangg, dimanaa? aku kangen"</p>
+                <p>sayangg aku suka dicariin gitu, plis jangan berubah ya..aku pengen kalo lama kelamaan hubungan kita tu becanda kayak sahabat yang udah kenal belasan tahun, ngobrol kayak orang tua yang udah nikah puluhan tahun, romantis kayak orang yang baru pacaran sehari..kamu pernah kepikiran ga sih kalo kita nikah selucu apa hubungan kita? aku yakin gabakal semulus itu, tapi aku yakin kita sebahagia itu cintaa.. aamiin dulu yuuuukk</p>
+                <p></p>
+                <p>jangan pernah bosen ya buat sayang sama aku..aku juga akan selalu berusaha buat selalu nemenin kamu dalam susah maupun seneng dan itu sebagai pasangan kamu bukan sebagai teman ataupun orang asing yang tau banyak tentang kamu..</p>
+                <P></P>
+                <p>gimana sejauh ini udah banyak pret nya belum? udah banyak kata² aku yang ga sesuai sama kenyataan? aku bilang berusaha ngertiin kamu padahal aku rewel kalo ga call haha, tapi ini isi hati aku lohh beneran..</p>
+                <p></p>
+                <p>owh iya sayang di umur kamu yang udah 21 ini sebenarnya gaada yang spesial dari aku tapi aku mau bilang makasih karena selama ini kamu gapernah nyerah, gapernah berhenti berusaha buat hidup lebih baik, selalu menyayangi dan memaafkan orang² yang bikin salah sama kamu, semua doa yang terbaik buat kamu sayangg..i love you more..kamu harus percaya kalo misalnya di dunia ini ada 1000 orang yang sayang sama kamu, aku pasti ada diantara 1000 itu, tapi kalo cuma ada 1 yang sayang sama kamu, itu udah pasti aku, tapiii kalo udah gaada yang sayang sama kamu berarti aku udah gaada didunia ini sayang.. walaupun gini² aku sayang banget sama kamu, gapernah aku bilang kayak gini, ini aku ketik bener² jujurr sumpah ini kalo kamu jahat ke aku, kamu jahatnya banget² sih, tapi engga lah ya, aku percaya kita saling sayang..</p>
+                <p></p>
+                <p>sebenernya kalo bahas ini tuh gaada abis nya sayang, kamu ga bosen kan bacanya? kalo bosen aku gausah lanjutin deh, soalnya ini ga terlalu penting juga, tapi kalo kamu ga bosen aku mau lanjutin, yaudah lanjutin aja ya
+apa gausah lanjutin ya, gausah deh, yaudah sayang segitu ajaaa duluu happy birthday to you my love 🤍
+DADAHHH LOVE YOU SO MUCH💕🌷🤍✨
+(nanti kalo kamu ga bosen bacanya terus suruh lanjutin, aku lanjutin yaa, tapi kalo kamu bosen aku ga lanjutin, sebenarnya ini ga penting juga haha)</p>
+
+                <p>Kita tim yang solid, bersama kita bisa hadapi apapun, bersamamuu aku jadi ingin menjadi pribadi yang lebih baik<br><strong>iyeyyy pacar panduuu</strong></p>
+            </div>
+            
+            <button class="kiss-btn" id="kiss-btn">cium duluu 😘</button>
+            
+            <!-- Reply Section -->
+            <div class="reply-section">
+                <h2 class="reply-title">💌 ayo bales sayang!</h2>
+                <textarea id="reply-message" placeholder="Tulis balasan manis untukku di sini..."></textarea>
+                <button class="reply-btn" id="reply-btn">Kirim ke WhatsApp 💖</button>
+                <div class="reply-message" id="reply-confirmation">
+                    <p>Yeayyy! Balasanmu sudah terkirim! 💕 </p>
+                </div>
+                <div class="whatsapp-info" id="whatsapp-info">
+                    <p>📱 Pesan akan dikirim ke WhatsApp iyey. Klik "Kirim ke WhatsApp" dan lanjutkan di aplikasi WhatsApp ya sayang! 💌</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GANTI NOMOR INI DENGAN NOMOR WHATSAPP KAMU (format: 6281234567890)
+        const YOUR_WHATSAPP_NUMBER = '6285763613259'; // GANTI DENGAN NOMORMU YANG SEBENARNYA
+        
+        // Login functionality
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.toLowerCase();
+            const password = document.getElementById('password').value;
+            
+            // Ganti dengan nama panggilan dan kata sandi yang diinginkan
+            const validUsernames = ['sayang', 'baby', 'pacar', 'cinta',];
+            const validPassword = '150325'; // Kata sandi yang diminta
+            
+            if (validUsernames.includes(username) && password === validPassword) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('message-page').style.display = 'block';
+                document.getElementById('recipient-name').textContent = document.getElementById('username').value;
+                createHearts();
+            } else {
+                document.getElementById('error-message').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('error-message').style.display = 'none';
+                }, 3000);
+            }
+        });
+        
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heartCount = 20;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Kiss button functionality
+        document.getElementById('kiss-btn').addEventListener('click', function() {
+            this.innerHTML = 'muachhh! 😘💋';
+            this.style.animation = 'pulse 0.5s';
+            
+            setTimeout(() => {
+                this.innerHTML = 'cium duluu 😘';
+                this.style.animation = '';
+            }, 2000);
+            
+            // Create kiss effect
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('div');
+                    kiss.classList.add('heart');
+                    kiss.innerHTML = '💋';
+                    kiss.style.left = Math.random() * 80 + 10 + '%';
+                    kiss.style.top = Math.random() * 80 + 10 + '%';
+                    kiss.style.animation = 'float 3s ease-in-out';
+                    kiss.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    document.getElementById('hearts-container').appendChild(kiss);
+                    
+                    setTimeout(() => {
+                        kiss.remove();
+                    }, 3000);
+                }, i * 200);
+            }
+        });
+        
+        // Reply button functionality - KIRIM KE WHATSAPP
+        document.getElementById('reply-btn').addEventListener('click', function() {
+            const replyMessage = document.getElementById('reply-message').value.trim();
+            const recipientName = document.getElementById('recipient-name').textContent;
+            
+            if (replyMessage === '') {
+                alert('Tulis dulu pesan balasannya ya sayang! 💕');
+                return;
+            }
+            
+            // Format pesan untuk WhatsApp
+            const whatsappMessage = `Hai iyey! 💖\n\n${recipientName} nih yang bales pesan romantis kamu:\n\n"${replyMessage}"\n\nLove you! 😘`;
+            
+            // Encode pesan untuk URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // Buat URL WhatsApp
+            const whatsappURL = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            // Tampilkan konfirmasi
+            const confirmation = document.getElementById('reply-confirmation');
+            confirmation.innerHTML = `<p>Yeayyy! Sekarang buka WhatsApp ya sayang! 💕<br><small>Pesan akan otomatis terbuka di aplikasi WhatsApp</small></p>`;
+            confirmation.style.display = 'block';
+            
+            // Buka WhatsApp setelah 2 detik
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+            }, 2000);
+            
+            // Kosongkan textarea
+            document.getElementById('reply-message').value = '';
+            
+            // Buat efek konfeti
+            createConfetti();
+        });
+        
+        // Create confetti effect
+        function createConfetti() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const confettiCount = 30;
+            const confettiTypes = ['💖', '💕', '💝', '💗', '💓', '💞'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('heart');
+                confetti.innerHTML = confettiTypes[Math.floor(Math.random() * confettiTypes.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.animation = `confetti ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                confetti.style.animationDelay = Math.random() * 1 + 's';
+                heartsContainer.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Info tentang WhatsApp
+        document.getElementById('whatsapp-info').innerHTML = 
+            `<p>📱 Pesan akan dikirim ke WhatsApp iyey (${YOUR_WHATSAPP_NUMBER}). Klik "Kirim ke WhatsApp" dan lanjutkan di aplikasi WhatsApp ya sayang! 💌</p>`;
+    </script>
+</body>
+</html>
